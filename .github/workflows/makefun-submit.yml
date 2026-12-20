@@ -80,8 +80,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          touch .makefun/session-workflow.jsonl .makefun/parent-session.jsonl
-          node "$CLI" bundle --repo . --no-discover --session "${{ steps.config.outputs.session_file }}" --session .makefun/session-workflow.jsonl --parent-session .makefun/parent-session.jsonl --prompt-file "${{ steps.config.outputs.prompt_file }}" --prompt-origin handed-off --prompt-via "Leo approval handed off by parent agent to builder subagent" --muse-usage "${{ steps.config.outputs.usage_file }}" --system-prompt "${{ steps.config.outputs.system_prompt_file }}" --provider meta --model muse-spark-1.3 --mcp none --effort default --instructions none --out transcripts.tar.gz
+          touch .makefun/session-workflow.jsonl .makefun/session-fix.jsonl .makefun/parent-session.jsonl
+          node "$CLI" bundle --repo . --no-discover --session "${{ steps.config.outputs.session_file }}" --session .makefun/session-workflow.jsonl --session .makefun/session-fix.jsonl --parent-session .makefun/parent-session.jsonl --prompt-file "${{ steps.config.outputs.prompt_file }}" --prompt-origin handed-off --prompt-via "Leo approval handed off by parent agent to builder subagent" --muse-usage "${{ steps.config.outputs.usage_file }}" --system-prompt "${{ steps.config.outputs.system_prompt_file }}" --provider meta --model muse-spark-1.3 --mcp none --effort default --instructions none --out transcripts.tar.gz
       - name: Check bundle
         env:
           CLI: ${{ steps.kit.outputs.cli }}
